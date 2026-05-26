@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anali Geovanna — Cineasta & Fotógrafa</title>
+
+  <!-- Bootstrap 5 CDN -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Google Fonts: Playfair Display (serifada) + DM Sans (sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ============================================================
+       VARIÁVEIS GLOBAIS — PALETA E TIPOGRAFIA
+       ============================================================ */
+    :root {
+      --cor-fundo:       #0e0d0b;
+      --cor-fundo-alt:   #161410;
+      --cor-fundo-card:  #1a1814;
+      --cor-laranja:     #c4612a;
+      --cor-laranja-claro: #d9783e;
+      --cor-creme:       #e8dfc8;
+      --cor-creme-escuro:#b8a98a;
+      --cor-borda:       #2e2820;
+      --fonte-titulo:    'Playfair Display', Georgia, serif;
+      --fonte-corpo:     'DM Sans', sans-serif;
+      --grain-opacity:   0.045;
+    }
+
+    /* ============================================================
+       RESET E BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--cor-fundo);
+      color: var(--cor-creme);
+      font-family: var(--fonte-corpo);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Textura grain analógica — sobreposta em todo o body */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: var(--grain-opacity);
+      mix-blend-mode: overlay;
+    }
+
+    ::selection {
+      background: var(--cor-laranja);
+      color: var(--cor-fundo);
+    }
+
+    /* ============================================================
+       NAVBAR
+       ============================================================ */
+    .navbar {
+      background: rgba(14, 13, 11, 0.92) !important;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--cor-borda);
+      padding: 1.1rem 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1050;
+      transition: background 0.3s;
+    }
+
+    .navbar-brand {
+      font-family: var(--fonte-titulo);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--cor-creme) !important;
+      letter-spacing: 0.02em;
+    }
+
+    .navbar-brand span {
+      color: var(--cor-laranja);
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .nav-link {
+      font-family: var(--fonte-corpo);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cor-creme-escuro) !important;
+      padding: 0.3rem 1rem !important;
+      transition: color 0.25s;
+    }
+
+    .nav-link:hover { color: var(--cor-laranja) !important; }
+
+    .navbar-toggler {
+      border-color: var(--cor-borda);
+    }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='%23c4612a' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+    }
+
+    /* ============================================================
+       SEÇÃO HERO — MOSAICO ASSIMÉTRICO
+       ============================================================ */
+    #inicio {
+      min-height: 100vh;
+      padding-top: 80px;
+      background-color: var(--cor-fundo);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Linha decorativa diagonal */
+    #inicio::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(to bottom, transparent, var(--cor-laranja), transparent);
+      opacity: 0.35;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--cor-laranja);
+      font-family: var(--fonte-corpo);
+      font-weight: 500;
+    }
+
+    .hero-nome {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.02;
+      color: var(--cor-creme);
+      letter-spacing: -0.01em;
+    }
+
+    .hero-nome em {
+      color: var(--cor-laranja);
+      font-style: italic;
+    }
+
+    .hero-descricao {
+      font-size: 0.95rem;
+      color: var(--cor-creme-escuro);
+      max-width: 380px;
+      line-height: 1.8;
+    }
+
+    /* ---- MOSAICO HERO ---- */
+    .mosaico-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 200px 160px 200px;
+      gap: 6px;
+      height: 100%;
+    }
+
+    .mosaico-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .mosaico-item a {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Célula 1 — grande, ocupa 2 linhas */
+    .mosaico-item:nth-child(1) {
+      grid-column: 1 / 3;
+      grid-row: 1 / 3;
+    }
+
+    /* Célula 2 */
+    .mosaico-item:nth-child(2) {
+      grid-column: 3 / 4;
+      grid-row: 1 / 2;
+    }
+
+    /* Célula 3 */
+    .mosaico-item:nth-child(3) {
+      grid-column: 3 / 4;
+      grid-row: 2 / 4;
+    }
+
+    /* Célula 4 */
+    .mosaico-item:nth-child(4) {
+      grid-column: 1 / 2;
+      grid-row: 3 / 4;
+    }
+
+    /* Célula 5 */
+    .mosaico-item:nth-child(5) {
+      grid-column: 2 / 3;
+      grid-row: 3 / 4;
+    }
+
+    .mosaico-bg {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .mosaico-item:hover .mosaico-bg { transform: scale(1.05); }
+
+    /* Cores de fundo dos itens do mosaico */
+    .mosaico-item:nth-child(1) .mosaico-bg { background-color: #2a211a; }
+    .mosaico-item:nth-child(2) .mosaico-bg { background-color: #1e2820; }
+    .mosaico-item:nth-child(3) .mosaico-bg { background-color: #291d1a; }
+    .mosaico-item:nth-child(4) .mosaico-bg { background-color: #1a1f28; }
+    .mosaico-item:nth-child(5) .mosaico-bg { background-color: #231e14; }
+
+    /* Overlay escuro com gradiente */
+    .mosaico-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.1) 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.2rem;
+    }
+
+    .mosaico-tag {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cor-laranja);
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    .mosaico-titulo {
+      font-family: var(--fonte-titulo);
+      font-size: 1rem;
+      color: var(--cor-creme);
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .mosaico-item:nth-child(1) .mosaico-titulo {
+      font-size: 1.4rem;
+    }
+
+    .mosaico-descricao-hover {
+      font-size: 0.75rem;
+      color: var(--cor-creme-escuro);
+      margin-top: 0.3rem;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.35s, transform 0.35s;
+    }
+
+    .mosaico-item:hover .mosaico-descricao-hover {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Linha laranja decorativa no topo de alguns itens */
+    .mosaico-item:nth-child(1)::before,
+    .mosaico-item:nth-child(3)::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--cor-laranja);
+      z-index: 2;
+    }
+
+    /* ============================================================
+       DIVISOR EDITORIAL
+       ============================================================ */
+    .divisor {
+      border: none;
+      border-top: 1px solid var(--cor-borda);
+      margin: 0;
+    }
+
+    .secao-numero {
+      font-family: var(--fonte-titulo);
+      font-size: 0.75rem;
+      color: var(--cor-laranja);
+      letter-spacing: 0.2em;
+      font-style: italic;
+    }
+
+    .secao-titulo {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      color: var(--cor-creme);
+      line-height: 1.05;
+    }
+
+    .secao-titulo em {
+      color: var(--cor-laranja);
+      font-style: italic;
+    }
+
+    .secao-subtitulo {
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cor-creme-escuro);
+    }
+
+    /* ============================================================
+       SEÇÃO PROJETOS
+       ============================================================ */
+    #projetos {
+      background-color: var(--cor-fundo-alt);
+      padding: 6rem 0;
+    }
+
+    /* Cards de projeto */
+    .card-projeto {
+      background: var(--cor-fundo-card);
+      border: 1px solid var(--cor-borda);
+      border-radius: 0;
+      overflow: hidden;
+      transition: border-color 0.35s, transform 0.35s;
+      height: 100%;
+    }
+
+    .card-projeto:hover {
+      border-color: var(--cor-laranja);
+      transform: translateY(-4px);
+    }
+
+    /* Placeholder de imagem do projeto */
+    .projeto-thumb {
+      height: 220px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .projeto-thumb-inner {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .card-projeto:hover .projeto-thumb-inner { transform: scale(1.06); }
+
+    /* Cores distintas para cada thumb */
+    .thumb-1 { background: linear-gradient(135deg, #1f2e24 0%, #0e1a12 100%); }
+    .thumb-2 { background: linear-gradient(135deg, #2e1e12 0%, #1a0e08 100%); }
+    .thumb-3 { background: linear-gradient(135deg, #1a1828 0%, #0d0b1a 100%); }
+
+    /* Ícone abstrato dentro do thumb */
+    .thumb-icon {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.18;
+    }
+
+    .thumb-icon svg {
+      width: 80px;
+      height: 80px;
+      fill: var(--cor-creme);
+    }
+
+    /* Linha laranja no topo do card ao hover */
+    .card-projeto::before {
+      content: '';
+      display: block;
+      height: 2px;
+      background: var(--cor-laranja);
+      width: 0;
+      transition: width 0.4s;
+    }
+
+    .card-projeto:hover::before { width: 100%; }
+
+    .card-projeto .card-body {
+      background: var(--cor-fundo-card);
+      padding: 1.5rem;
+    }
+
+    .card-projeto .card-title {
+      font-family: var(--fonte-titulo);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--cor-creme);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-projeto .card-text {
+      font-size: 0.85rem;
+      color: var(--cor-creme-escuro);
+      line-height: 1.75;
+    }
+
+    /* Badges Bootstrap sobrescritos */
+    .badge-projeto {
+      background: transparent !important;
+      border: 1px solid var(--cor-laranja) !important;
+      color: var(--cor-laranja) !important;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 0;
+      padding: 0.3em 0.7em;
+      font-family: var(--fonte-corpo);
+      font-weight: 400;
+    }
+
+    .badge-ano {
+      background: var(--cor-laranja) !important;
+      color: var(--cor-fundo) !important;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      border-radius: 0;
+      padding: 0.3em 0.7em;
+      font-family: var(--fonte-corpo);
+      font-weight: 500;
+    }
+
+    /* ============================================================
+       SEÇÃO SOBRE MIM
+       ============================================================ */
+    #sobre {
+      background-color: var(--cor-fundo);
+      padding: 6rem 0;
+      position: relative;
+    }
+
+    /* Coluna de foto placeholder */
+    .sobre-foto {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, #251b12 0%, #10140d 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sobre-foto::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--cor-borda);
+    }
+
+    /* Frame decorativo */
+    .sobre-foto::before {
+      content: '';
+      position: absolute;
+      top: 12px; left: 12px; right: 12px; bottom: 12px;
+      border: 1px solid rgba(196, 97, 42, 0.25);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .sobre-foto-label {
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--cor-laranja);
+      white-space: nowrap;
+    }
+
+    .sobre-texto h2 {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      color: var(--cor-creme);
+      line-height: 1.1;
+    }
+
+    .sobre-texto h2 em {
+      color: var(--cor-laranja);
+      font-style: italic;
+    }
+
+    .sobre-texto p {
+      font-size: 0.9rem;
+      color: var(--cor-creme-escuro);
+      line-height: 1.9;
+    }
+
+    /* Linha de competências */
+    .competencia-item {
+      border-top: 1px solid var(--cor-borda);
+      padding: 0.8rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .competencia-nome {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cor-creme);
+    }
+
+    .competencia-detalhe {
+      font-family: var(--fonte-titulo);
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--cor-laranja);
+    }
+
+    /* ============================================================
+       SEÇÃO CONTATO
+       ============================================================ */
+    #contato {
+      background-color: var(--cor-fundo-alt);
+      padding: 6rem 0;
+      position: relative;
+    }
+
+    #contato::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--cor-laranja), transparent);
+    }
+
+    .contato-titulo {
+      font-family: var(--fonte-titulo);
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.0;
+      color: var(--cor-creme);
+    }
+
+    .contato-titulo em {
+      color: var(--cor-laranja);
+      font-style: italic;
+      display: block;
+    }
+
+    .contato-info-item {
+      border-left: 2px solid var(--cor-laranja);
+      padding: 0.5rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .contato-info-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--cor-laranja);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .contato-info-valor {
+      font-size: 0.9rem;
+      color: var(--cor-creme);
+    }
+
+    /* Botões Bootstrap sobrescritos */
+    .btn-laranja {
+      background: var(--cor-laranja);
+      color: var(--cor-fundo) !important;
+      border: none;
+      border-radius: 0;
+      font-family: var(--fonte-corpo);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.9rem 2.2rem;
+      transition: background 0.3s, transform 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-laranja:hover {
+      background: var(--cor-laranja-claro);
+      transform: translateY(-2px);
+    }
+
+    .btn-contorno {
+      background: transparent;
+      color: var(--cor-creme) !important;
+      border: 1px solid var(--cor-creme-escuro);
+      border-radius: 0;
+      font-family: var(--fonte-corpo);
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.9rem 2.2rem;
+      transition: border-color 0.3s, color 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-contorno:hover {
+      border-color: var(--cor-laranja);
+      color: var(--cor-laranja) !important;
+    }
+
+    /* ============================================================
+       RODAPÉ
+       ============================================================ */
+    footer {
+      background: var(--cor-fundo);
+      border-top: 1px solid var(--cor-borda);
+      padding: 2rem 0;
+    }
+
+    .footer-brand {
+      font-family: var(--fonte-titulo);
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--cor-creme-escuro);
+    }
+
+    .footer-copy {
+      font-size: 0.7rem;
+      color: #4a4035;
+      letter-spacing: 0.1em;
+    }
+
+    /* ============================================================
+       ANIMAÇÕES DE ENTRADA (CSS ONLY)
+       ============================================================ */
+
+    /* Fade + slide para cima */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Fade simples */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* Linha que se expande horizontalmente */
+    @keyframes expandWidth {
+      from { width: 0; }
+      to   { width: 48px; }
+    }
+
+    /* Aplica animação com delays escalonados */
+    .anim-fade-up {
+      animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .anim-delay-1 { animation-delay: 0.1s; }
+    .anim-delay-2 { animation-delay: 0.25s; }
+    .anim-delay-3 { animation-delay: 0.4s; }
+    .anim-delay-4 { animation-delay: 0.55s; }
+    .anim-delay-5 { animation-delay: 0.7s; }
+    .anim-delay-6 { animation-delay: 0.85s; }
+
+    .anim-fade {
+      animation: fadeIn 1.2s ease both;
+    }
+
+    /* Linha decorativa laranja que aparece sob títulos */
+    .linha-deco {
+      display: block;
+      height: 2px;
+      background: var(--cor-laranja);
+      animation: expandWidth 0.6s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+      margin-bottom: 1.5rem;
+      width: 48px;
+    }
+
+    /* ============================================================
+       ELEMENTO DECORATIVO — NÚMERO GRANDE DE FUNDO
+       ============================================================ */
+    .bg-num {
+      position: absolute;
+      right: -0.05em;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--fonte-titulo);
+      font-size: clamp(8rem, 18vw, 16rem);
+      font-weight: 900;
+      color: rgba(196, 97, 42, 0.04);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: -0.05em;
+    }
+
+    /* ============================================================
+       UTILITÁRIOS EXTRAS
+       ============================================================ */
+    .text-laranja { color: var(--cor-laranja) !important; }
+    .text-creme   { color: var(--cor-creme) !important; }
+    .text-creme-escuro { color: var(--cor-creme-escuro) !important; }
+
+    .gap-3-custom { gap: 0.75rem; }
+
+    /* ============================================================
+       RESPONSIVIDADE
+       ============================================================ */
+    @media (max-width: 991px) {
+      .mosaico-wrapper {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 180px 140px 160px;
+      }
+
+      .mosaico-item:nth-child(1) {
+        grid-column: 1 / 3;
+        grid-row: 1 / 2;
+      }
+      .mosaico-item:nth-child(2) {
+        grid-column: 1 / 2;
+        grid-row: 2 / 3;
+      }
+      .mosaico-item:nth-child(3) {
+        grid-column: 2 / 3;
+        grid-row: 2 / 4;
+      }
+      .mosaico-item:nth-child(4) {
+        grid-column: 1 / 2;
+        grid-row: 3 / 4;
+      }
+      .mosaico-item:nth-child(5) { display: none; }
+    }
+
+    @media (max-width: 767px) {
+      .mosaico-wrapper {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 160px 130px;
+      }
+      .mosaico-item:nth-child(1) {
+        grid-column: 1 / 3;
+        grid-row: 1 / 2;
+      }
+      .mosaico-item:nth-child(2) {
+        grid-column: 1 / 2;
+        grid-row: 2 / 3;
+      }
+      .mosaico-item:nth-child(3) {
+        grid-column: 2 / 3;
+        grid-row: 2 / 3;
+      }
+      .mosaico-item:nth-child(4),
+      .mosaico-item:nth-child(5) { display: none; }
+
+      #inicio .col-lg-5 { margin-top: 2.5rem; }
+      .bg-num { display: none; }
+    }
+
+    @media (max-width: 575px) {
+      .hero-nome { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="#inicio">
+        Anali <span>Geovanna</span>
+      </a>
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#navMenu"
+              aria-controls="navMenu" aria-expanded="false"
+              aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+        <ul class="navbar-nav gap-1">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projetos">Projetos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+       SEÇÃO HERO
+       ============================================================ -->
+  <section id="inicio">
+    <div class="container py-5">
+      <div class="row align-items-center gy-5" style="min-height: calc(100vh - 80px);">
+
+        <!-- Coluna de texto -->
+        <div class="col-lg-7 d-flex flex-column justify-content-center">
+
+          <p class="hero-eyebrow mb-3 anim-fade-up anim-delay-1">
+            ✦ &nbsp;Portfólio 2026
+          </p>
+
+          <h1 class="hero-nome mb-4 anim-fade-up anim-delay-2">
+            Anali<br />
+            <em>Geovanna</em><br />
+            Furtado
+          </h1>
+
+          <p class="hero-descricao mb-4 anim-fade-up anim-delay-3">
+            Cineasta · Fotógrafa · Diretora de Arte<br/>
+            Aluna de Cinema na ESPM. Apaixonada pela linguagem visual,
+            pelo analógico e pela narrativa como força de transformação.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3 anim-fade-up anim-delay-4">
+            <a href="#projetos" class="btn-laranja">Ver Projetos</a>
+            <a href="#contato"  class="btn-contorno">Entrar em contato</a>
+          </div>
+
+        </div>
+
+        <!-- Coluna do mosaico -->
+        <div class="col-lg-5 anim-fade anim-delay-3">
+          <div class="mosaico-wrapper">
+
+            <!-- Célula 1 — Projetos (grande) -->
+            <div class="mosaico-item">
+              <a href="#projetos">
+                <div class="mosaico-bg"></div>
+                <div class="mosaico-overlay">
+                  <span class="mosaico-tag">→ Explorar</span>
+                  <p class="mosaico-titulo">Projetos</p>
+                  <p class="mosaico-descricao-hover">
+                    Vídeo, fotografia e instalação — trabalhos que nascem da observação.
+                  </p>
+                </div>
+              </a>
+            </div>
+
+            <!-- Célula 2 — Sobre -->
+            <div class="mosaico-item">
+              <a href="#sobre">
+                <div class="mosaico-bg"></div>
+                <div class="mosaico-overlay">
+                  <span class="mosaico-tag">→ Sobre</span>
+                  <p class="mosaico-titulo">Quem sou</p>
+                  <p class="mosaico-descricao-hover">
+                    Cineasta em formação.
+                  </p>
+                </div>
+              </a>
+            </div>
+
+            <!-- Célula 3 — Fotografia -->
+            <div class="mosaico-item">
+              <a href="#projetos">
+                <div class="mosaico-bg"></div>
+                <div class="mosaico-overlay">
+                  <span class="mosaico-tag">→ Still</span>
+                  <p class="mosaico-titulo">Fotografia<br/>de Bastidores</p>
+                  <p class="mosaico-descricao-hover">
+                    Frames capturados durante as produções, 2026.
+                  </p>
+                </div>
+              </a>
+            </div>
+
+            <!-- Célula 4 — Contato -->
+            <div class="mosaico-item">
+              <a href="#contato">
+                <div class="mosaico-bg"></div>
+                <div class="mosaico-overlay">
+                  <span class="mosaico-tag">→ Contato</span>
+                  <p class="mosaico-titulo">Vamos conversar</p>
+                </div>
+              </a>
+            </div>
+
+            <!-- Célula 5 — Videoclipe -->
+            <div class="mosaico-item">
+              <a href="#projetos">
+                <div class="mosaico-bg"></div>
+                <div class="mosaico-overlay">
+                  <span class="mosaico-tag">→ Vídeo</span>
+                  <p class="mosaico-titulo">Videoclipe Experimental</p>
+                </div>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SEÇÃO PROJETOS
+       ============================================================ -->
+  <section id="projetos">
+    <div class="container">
+
+      <!-- Cabeçalho da seção -->
+      <div class="row mb-5">
+        <div class="col-12">
+          <span class="secao-numero">01 — Projetos</span>
+          <span class="linha-deco"></span>
+          <h2 class="secao-titulo">
+            Trabalhos<br /><em>Selecionados</em>
+          </h2>
+        </div>
+      </div>
+
+      <!-- Grade de cards Bootstrap -->
+      <div class="row g-4">
+
+        <!-- Card 1: AqHeal -->
+        <div class="col-md-4 col-sm-6">
+          <div class="card-projeto h-100">
+            <div class="projeto-thumb">
+              <div class="projeto-thumb-inner thumb-1"></div>
+              <!-- Ícone placeholder: cruz/saúde -->
+              <div class="thumb-icon">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="40" y="10" width="20" height="80"/>
+                  <rect x="10" y="40" width="80" height="20"/>
+                </svg>
+              </div>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="badge badge-projeto">Mecatrônica</span>
+                <span class="badge badge-ano">2025</span>
+              </div>
+              <h3 class="card-title">AqHeal</h3>
+              <p class="card-text flex-grow-1">
+                Trabalho de finalização em mecatrônica. Dispositivo tecnológico
+                desenvolvido para auxiliar fisioterapeutas, integrando hardware
+                e software em prol da reabilitação humana.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Still -->
+        <div class="col-md-4 col-sm-6">
+          <div class="card-projeto h-100">
+            <div class="projeto-thumb">
+              <div class="projeto-thumb-inner thumb-2"></div>
+              <!-- Ícone placeholder: câmera/fotografia -->
+              <div class="thumb-icon">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="10" y="30" width="80" height="55" rx="4"/>
+                  <circle cx="50" cy="57" r="16"/>
+                  <rect x="35" y="20" width="30" height="14" rx="3"/>
+                  <circle cx="50" cy="57" r="8"/>
+                </svg>
+              </div>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="badge badge-projeto">Fotografia</span>
+                <span class="badge badge-ano">2026</span>
+              </div>
+              <h3 class="card-title">Still</h3>
+              <p class="card-text flex-grow-1">
+                Série fotográfica documental capturada durante as produções.
+                Registros de bastidores que revelam o tempo suspenso entre
+                takes — a quietude que antecede a cena.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Videoclipe Experimental -->
+        <div class="col-md-4 col-sm-6">
+          <div class="card-projeto h-100">
+            <div class="projeto-thumb">
+              <div class="projeto-thumb-inner thumb-3"></div>
+              <!-- Ícone placeholder: play/vídeo -->
+              <div class="thumb-icon">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="50" cy="50" r="40"/>
+                  <polygon points="40,30 75,50 40,70" fill="#0e0d0b"/>
+                </svg>
+              </div>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="badge badge-projeto">Vídeo Experimental</span>
+                <span class="badge badge-ano">2026</span>
+              </div>
+              <h3 class="card-title">Videoclipe</h3>
+              <p class="card-text flex-grow-1">
+                Produção coletiva que parte de uma música para construir
+                uma narrativa visual autônoma. Trabalho em grupo explorando
+                ritmo, imagem e emoção como linguagens interconectadas.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /.row -->
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SEÇÃO SOBRE MIM
+       ============================================================ -->
+  <section id="sobre">
+    <span class="bg-num" aria-hidden="true">02</span>
+    <div class="container position-relative">
+
+      <div class="row align-items-center gy-5">
+
+        <!-- Foto placeholder -->
+        <div class="col-lg-4 col-md-5">
+          <div class="sobre-foto">
+            <img src="olivia.webp" alt="">
+            <span class="sobre-foto-label">Anali Geovanna — ESPM</span>
+          </div>
+        </div>
+
+        <!-- Texto -->
+        <div class="col-lg-7 col-md-7 offset-lg-1 sobre-texto">
+
+          <span class="secao-numero">02 — Sobre</span>
+          <span class="linha-deco"></span>
+
+          <h2 class="mb-4">
+            Cinema como<br /><em>modo de ver</em>
+          </h2>
+
+          <p class="mb-3">
+            Sou Anali Geovanna de Castro Furtado, aluna de Cinema na
+            <strong style="color: var(--cor-creme); font-weight: 500;">ESPM</strong>.
+            Minha prática transita entre a direção, a fotografia e a direção de arte —
+            áreas que, para mim, são inseparáveis.
+          </p>
+
+          <p class="mb-4">
+            Acredito que cada projeto é uma oportunidade de traduzir em imagem
+            aquilo que resiste à palavra. Trabalho com estética analógica,
+            texturas e luz como matéria narrativa. O cinema dos anos 70 é
+            uma referência constante — sua paleta quente, seus silêncios e
+            sua coragem de ser lento.
+          </p>
+
+          <!-- Lista de competências -->
+          <div class="mt-2">
+            <div class="competencia-item">
+              <span class="competencia-nome">Direção de Cinema</span>
+              <span class="competencia-detalhe">Narrativa &amp; Mise-en-scène</span>
+            </div>
+            <div class="competencia-item">
+              <span class="competencia-nome">Fotografia</span>
+              <span class="competencia-detalhe">Still &amp; Documental</span>
+            </div>
+            <div class="competencia-item">
+              <span class="competencia-nome">Direção de Arte</span>
+              <span class="competencia-detalhe">Cenografia &amp; Paleta Visual</span>
+            </div>
+            <div class="competencia-item">
+              <span class="competencia-nome">Edição &amp; Montagem</span>
+              <span class="competencia-detalhe">Ritmo &amp; Pós-produção</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SEÇÃO CONTATO
+       ============================================================ -->
+  <section id="contato">
+    <div class="container">
+
+      <div class="row gy-5">
+
+        <!-- Título grande -->
+        <div class="col-lg-6">
+          <span class="secao-numero">03 — Contato</span>
+          <span class="linha-deco"></span>
+          <h2 class="contato-titulo">
+            Vamos criar<br />
+            <em>algo juntos?</em>
+          </h2>
+        </div>
+
+        <!-- Informações e botões -->
+        <div class="col-lg-5 offset-lg-1 d-flex flex-column justify-content-center">
+
+          <div class="contato-info-item">
+            <span class="contato-info-label">Formação</span>
+            <span class="contato-info-valor">Cinema — ESPM, São Paulo</span>
+          </div>
+
+          <div class="contato-info-item">
+            <span class="contato-info-label">Áreas de atuação</span>
+            <span class="contato-info-valor">
+              Cineasta · Fotógrafa · Diretora de Arte
+            </span>
+          </div>
+
+          <div class="contato-info-item">
+            <span class="contato-info-label">Disponível para</span>
+            <span class="contato-info-valor">
+              Projetos colaborativos · Produções audiovisuais · Freela
+            </span>
+          </div>
+
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="mailto:contato@analigeovanna.com" class="btn-laranja">
+              Enviar mensagem
+            </a>
+            <a href="#projetos" class="btn-contorno">
+              Ver portfólio
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       RODAPÉ
+       ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 mb-2 mb-md-0">
+          <span class="footer-brand">Anali Geovanna de Castro Furtado</span>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <span class="footer-copy">© 2026 — Todos os direitos reservados</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Bootstrap 5 JS Bundle (com Popper) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+
+</body>
+</html>
